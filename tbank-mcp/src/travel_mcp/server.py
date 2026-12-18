@@ -16,6 +16,8 @@ from pathlib import Path
 from starlette.requests import Request
 from starlette.responses import FileResponse, JSONResponse, RedirectResponse, Response
 
+from .install_page import INSTALL_PAGE_HOST, InstallPageRedirectRoute, install_page
+
 
 def _select_surface() -> tuple[object, str]:
     surface = os.environ.get("TRAVEL_SURFACE", "travel").strip().lower()
@@ -32,6 +34,12 @@ _DARTS_APP_ROOT = Path(__file__).with_name("static") / "darts-app"
 
 
 @mcp.custom_route("/", methods=["GET"], include_in_schema=False)
+async def home(request: Request) -> Response:
+    if SERVICE_NAME == "travel-mcp" and request.url.hostname == INSTALL_PAGE_HOST:
+        return install_page()
+    return await health(request)
+
+
 @mcp.custom_route("/health", methods=["GET"], include_in_schema=False)
 async def health(_request: Request) -> JSONResponse:
     """Expose the health endpoint used by the deployment platform."""
@@ -145,10 +153,15 @@ def main(argv: list[str] | None = None) -> None:
     """Serve the registered MCP tools over stdio or Streamable HTTP."""
     args = _parse_args(argv)
     if _want_http(args):
+        import uvicorn
+
         mcp.settings.host = args.host
         mcp.settings.port = args.port
         mcp.settings.transport_security = _http_transport_security(args.host)
-        mcp.run(transport="streamable-http")
+        app = mcp.streamable_http_app()
+        if SERVICE_NAME == "travel-mcp":
+            app.router.routes.insert(0, InstallPageRedirectRoute(mcp.settings.streamable_http_path))
+        uvicorn.run(app, host=args.host, port=args.port, log_level=mcp.settings.log_level.lower())
         return
     mcp.run()
 
