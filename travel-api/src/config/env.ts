@@ -1,6 +1,7 @@
 import { config as loadEnv } from "dotenv";
 import { z } from "zod";
 
+import { existsSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
@@ -20,11 +21,17 @@ const optionalSecret = z.preprocess(
   z.string().min(1).optional(),
 );
 
+const databasePath = path.resolve(process.cwd(), "data/travel-mcp.sqlite");
+const legacyDatabasePath = path.resolve(process.cwd(), "data/travel-nova.sqlite");
+const defaultDatabasePath = !existsSync(databasePath) && existsSync(legacyDatabasePath)
+  ? legacyDatabasePath
+  : databasePath;
+
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   HOST: z.string().min(1).default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65_535).default(3_000),
-  DATABASE_PATH: z.string().min(1).default(path.resolve(process.cwd(), "data/travel-nova.sqlite")),
+  DATABASE_PATH: z.string().min(1).default(defaultDatabasePath),
   TBANK_MCP_COMMAND: z
     .string()
     .min(1)

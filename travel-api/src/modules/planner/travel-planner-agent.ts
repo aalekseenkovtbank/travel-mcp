@@ -1246,7 +1246,7 @@ export class TravelPlannerAgent {
         amount: liveSubtotalRub + estimatedSubtotalRub,
         currency: "RUB",
         kind: estimatedSubtotalRub > 0 ? "estimated" : "live",
-        source: "Сводный расчёт Travel Nova",
+        source: "Сводный расчёт Travel MCP",
         checkedAt,
       },
     };

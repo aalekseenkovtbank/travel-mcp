@@ -1,5 +1,5 @@
 {
-  "name": "travel-nova",
+  "name": "travel-mcp",
   "version": "0.1.0",
   "private": true,
   "workspaces": [
@@ -8,9 +8,9 @@
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @travel-growth-inspiration/contracts && npm run build -w travel-nova-api && npm run build -w travel-nova-web",
-    "typecheck": "npm run build -w @travel-growth-inspiration/contracts && npm run typecheck -w travel-nova-api && npm run typecheck -w travel-nova-web",
-    "dev": "npm run build -w @travel-growth-inspiration/contracts && concurrently -n api,web -c yellow,cyan \"npm run dev -w travel-nova-api\" \"npm run dev -w travel-nova-web\""
+    "build": "npm run build -w @travel-growth-inspiration/contracts && npm run build -w travel-api && npm run build -w travel-web",
+    "typecheck": "npm run build -w @travel-growth-inspiration/contracts && npm run typecheck -w travel-api && npm run typecheck -w travel-web",
+    "dev": "npm run build -w @travel-growth-inspiration/contracts && concurrently -n api,web -c yellow,cyan \"npm run dev -w travel-api\" \"npm run dev -w travel-web\""
   },
   "devDependencies": {
     "concurrently": "^9.2.1"

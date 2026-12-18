@@ -1,9 +1,9 @@
 {
-  "name": "travel-nova-api",
+  "name": "travel-api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Backend service for the Travel Nova assistant",
+  "description": "Backend service for the Travel MCP assistant",
   "engines": {
     "node": ">=20"
   },

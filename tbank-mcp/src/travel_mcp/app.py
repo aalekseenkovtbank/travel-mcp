@@ -12,11 +12,11 @@ import functools
 from collections.abc import Callable
 from typing import Literal
 
-from mcp.server.fastmcp import FastMCP
 from mcp.types import ToolAnnotations
 
 from .. import trace
-from ..instructions import InstructionDocument, instruction_documents
+from ..instructions import (INSTRUCTION_INDEX_URI, InstructionDocument,
+                            InstructionFastMCP, instruction_documents)
 
 READ, WRITE, MONEY = "read", "write", "money"
 
@@ -79,7 +79,7 @@ def _travel_instruction_documents() -> tuple[InstructionDocument, ...]:
 
 def _travel_server_instructions() -> str:
     return (
-        "Travel Nova — MCP для планирования путешествий: авиабилеты, отели, ЖД, "
+        "Travel MCP — сервер для планирования путешествий: авиабилеты, отели, ЖД, "
         "выгодные цены. Workflow и карточка поездки: "
         "mcp({instructions:\"travel\"}). "
         "Основной путь — get_trip_report(brief={city, dateFrom, dateTo, adults, "
@@ -105,26 +105,26 @@ def _travel_server_instructions() -> str:
         "приоритет над Markdown."
     )
 
-mcp = FastMCP(
-    "travel-nova",
+mcp = InstructionFastMCP(
+    "travel-mcp",
     instructions=_travel_server_instructions(),
 )
 
 @mcp.resource(
-    "travel-nova://instructions/index",
-    name="travel_nova_instruction_index",
-    title="Travel Nova: входная точка инструкций",
+    INSTRUCTION_INDEX_URI,
+    name="travel_mcp_instruction_index",
+    title="Travel MCP: входная точка инструкций",
     description=(
         "Короткий порядок чтения и каталог всех инструкций, поставляемых "
         "вместе с этой MCP-поверхностью."
     ),
     mime_type="text/markdown",
 )
-def travel_nova_instruction_index() -> str:
+def travel_mcp_instruction_index() -> str:
     """Return the travel-only MCP-native instruction entrypoint."""
     documents = _travel_instruction_documents()
     lines = [
-        "# Travel Nova: travel-only instructions",
+        "# Travel MCP: travel-only instructions",
         "",
         "This MCP provides read-only tools for finding hotels, flights and train tickets at competitive prices, plus a trip planner and travel booklet/report generation.",
         "It cannot book or pay for transport or hotels.",
@@ -152,7 +152,7 @@ def _register_instruction_resources() -> None:
         read_document.__name__ = f"read_instruction_{document.slug.replace('-', '_')}"
         mcp.resource(
             document.uri,
-            name=f"travel_nova_instruction_{document.slug.replace('-', '_')}",
+            name=f"travel_mcp_instruction_{document.slug.replace('-', '_')}",
             title=document.title,
             description=document.description,
             mime_type="text/markdown",
@@ -199,7 +199,7 @@ def travel_instruction_text(slug: str) -> str:
     if key == _INSTRUCTION_SERVER_SLUG:
         return _travel_server_instructions()
     if key == _INSTRUCTION_INDEX_SLUG:
-        return travel_nova_instruction_index()
+        return travel_mcp_instruction_index()
     for document in _travel_instruction_documents():
         if document.slug == key:
             return document.read()

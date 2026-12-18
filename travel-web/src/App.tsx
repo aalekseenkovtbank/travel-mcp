@@ -176,9 +176,9 @@ function tierLabel(tier: TripProposal["tier"]): string {
 
 function Logo() {
   return (
-    <Link className="logo" to="/" aria-label="Travel Nova, на главную">
-      <span className="logo-mark">N</span>
-      <span>travel nova</span>
+    <Link className="logo" to="/" aria-label="Travel MCP, на главную">
+      <span className="logo-mark">T</span>
+      <span>travel mcp</span>
     </Link>
   );
 }
@@ -729,7 +729,7 @@ function PlannerPage() {
           </div>
         </section>
       ) : null}
-      <footer className="shell">Travel Nova проверяет данные, но не бронирует и не списывает деньги.</footer>
+      <footer className="shell">Travel MCP проверяет данные, но не бронирует и не списывает деньги.</footer>
     </main>
   );
 }

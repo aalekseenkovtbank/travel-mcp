@@ -3,7 +3,7 @@
 Run: python -m src.travel_mcp
      python -m src.travel_mcp --http --port 8765
 
-Serves the travel-nova surface (read-only travel tools, no bank operations)
+Serves the travel-mcp surface (read-only travel tools, no bank operations)
 by default. Set TRAVEL_SURFACE=full (also: tbank|unified) to serve the legacy
 unified T-Bank surface for backward compatibility.
 """
@@ -23,7 +23,7 @@ def _select_surface() -> tuple[object, str]:
         from ..server import mcp as unified_mcp
         return unified_mcp, "tbank-mcp"
     from .app import mcp as travel_mcp
-    return travel_mcp, "travel-nova"
+    return travel_mcp, "travel-mcp"
 
 
 mcp, SERVICE_NAME = _select_surface()
@@ -67,7 +67,7 @@ _DEFAULT_HTTP_PORT = 8765
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Travel Nova MCP (stdio or Streamable HTTP)")
+    parser = argparse.ArgumentParser(description="Travel MCP (stdio or Streamable HTTP)")
     transport = parser.add_mutually_exclusive_group()
     transport.add_argument(
         "--stdio",

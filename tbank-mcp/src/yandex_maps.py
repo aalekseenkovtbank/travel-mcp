@@ -24,7 +24,7 @@ TIMEOUT_SECONDS = max(
 USER_AGENT = os.environ.get(
     "TBANK_MCP_HTTP_USER_AGENT",
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-    "Chrome/140.0 Safari/537.36 TravelNova/0.3",
+    "Chrome/140.0 Safari/537.36 TravelMCP/0.3",
 )
 MAX_PAGE_BYTES = 8 * 1024 * 1024
 

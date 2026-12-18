@@ -20,7 +20,7 @@ export function createApp(dependencies?: PlannerRouteDependencies): express.Expr
 
   app.get("/", (_request, response) => {
     response.json({
-      name: "Travel Nova API",
+      name: "Travel API",
       version: "0.1.0",
       endpoints: {
         health: "/api/v1/health",

@@ -167,7 +167,7 @@ export class OsmNearbyClient {
             method: "POST",
             headers: {
               "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
-              "user-agent": "TravelNova/0.1 local-alpha",
+              "user-agent": "TravelMCP/0.1 local-alpha",
             },
             body: `data=${encodeURIComponent(query)}`,
             signal: AbortSignal.timeout(this.#timeoutMs),
@@ -297,7 +297,7 @@ export class OsmNearbyClient {
         {
           headers: {
             accept: "application/json",
-            "user-agent": "TravelNova/0.1 local-alpha",
+            "user-agent": "TravelMCP/0.1 local-alpha",
           },
           signal: AbortSignal.timeout(this.#timeoutMs),
         },
@@ -331,7 +331,7 @@ export class OsmNearbyClient {
         {
           headers: {
             accept: "application/json",
-            "user-agent": "TravelNova/0.1 local-alpha",
+            "user-agent": "TravelMCP/0.1 local-alpha",
           },
           signal: AbortSignal.timeout(this.#timeoutMs),
         },
@@ -462,7 +462,7 @@ export class OsmNearbyClient {
         headers: {
           accept: "application/json",
           "accept-language": "ru",
-          "user-agent": "TravelNova/0.1 local-alpha",
+          "user-agent": "TravelMCP/0.1 local-alpha",
         },
         signal: AbortSignal.timeout(this.#timeoutMs),
       });

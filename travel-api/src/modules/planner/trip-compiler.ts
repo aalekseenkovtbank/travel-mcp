@@ -1095,7 +1095,7 @@ export class TripCompiler {
       kind: "estimated",
       source: profile.weekendAverageDailySpendRub > 0
         ? "Средние траты клиента в выходной"
-        : "Оценка Travel Nova",
+        : "Оценка Travel MCP",
       checkedAt: estimateTimestamp,
     };
     const hotelPoint: MapPoint = {
@@ -1195,7 +1195,7 @@ export class TripCompiler {
         amount: total,
         currency: "RUB",
         kind: estimatedSubtotalRub > 0 ? "estimated" : "live",
-        source: "Предварительный расчёт Travel Nova",
+        source: "Предварительный расчёт Travel MCP",
         checkedAt: estimateTimestamp,
       },
       liveSubtotalRub,
@@ -1416,7 +1416,7 @@ export class TripCompiler {
         amount: total,
         currency: "RUB",
         kind: estimatedSubtotalRub > 0 ? "estimated" : "live",
-        source: "Сводный расчёт Travel Nova",
+        source: "Сводный расчёт Travel MCP",
         checkedAt: estimateTimestamp,
       },
       liveSubtotalRub,

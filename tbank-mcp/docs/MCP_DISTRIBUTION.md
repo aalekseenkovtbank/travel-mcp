@@ -1,4 +1,4 @@
-# Travel Nova MCP: поверхности и дистрибуция
+# Travel MCP: поверхности и дистрибуция
 
 В репозитории остаются две поверхности:
 
@@ -10,7 +10,7 @@
 ## Актуальная HTTP-поверхность
 
 Текущий HTTP entrypoint `src.travel_mcp.server` по умолчанию serves travel-only
-поверхность `travel-nova` (24 read-only инструмента, см. allowlist ниже).
+поверхность `travel-mcp` (24 read-only инструмента, см. allowlist ниже).
 Переменная окружения `TRAVEL_SURFACE=full` (синонимы: `tbank`, `unified`)
 возвращает единый `src.server` с банковской вертикалью для обратной
 совместимости.
@@ -30,7 +30,7 @@ travel-поверхности отсутствуют: без `login()` они н
 
 ## Travel-only allowlist
 
-Поверхность `travel-nova` регистрирует ровно 24 read-only инструмента
+Поверхность `travel-mcp` регистрирует ровно 24 read-only инструмента
 (тела берутся из `src.server`; авторитетный источник списка — server-side
 регистрация и `tools/list`, allowlist и короткие descriptions поддерживаются в
 `src/travel_mcp/app.py`):
@@ -108,7 +108,7 @@ MCP-клиент указывает `http://127.0.0.1:8765/mcp`. Удалённ�
 ## Инструкции MCP
 
 При инициализации travel-only сервер возвращает короткое `instructions` и ресурс
-`travel-nova://instructions/index`. Через `resources/list`/`resources/read` или
+`travel-mcp://instructions/index`. Через `resources/list`/`resources/read` или
 fallback-инструменты `list_instructions()`, `read_instruction(slug)` и
 `get_travel_prompt()` доступны только travel-документы.
 

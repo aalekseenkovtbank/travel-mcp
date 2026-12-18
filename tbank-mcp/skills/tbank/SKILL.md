@@ -6,9 +6,9 @@ description: |
   do not book or pay even when the unified surface exposes those tools.
 ---
 
-# Travel Nova MCP — router
+# Travel MCP — router
 
-The current HTTP launcher exposes the travel-only `travel-nova` surface
+The current HTTP launcher exposes the travel-only `travel-mcp` surface
 (24 read-only tools). Travel flows use only read-only search and report tools
 and return ready HTML page markup or Markdown in memory. Do not book, buy or
 pay within a travel scenario.
@@ -23,14 +23,14 @@ pay within a travel scenario.
 | Trains, weather or generic travel components | `tbank-travel-search` |
 
 Do not load both narrow skills unless the request genuinely combines their
-scenarios. Follow the selected skill and the published Travel Nova instruction
+scenarios. Follow the selected skill and the published Travel MCP instruction
 resources.
 
 ## Surface boundaries
 
 - Do not call transfer, payment, booking, card, raw-operation or grocery checkout
   tools while executing a travel flow, even if the unified MCP registers them.
-  The default travel-nova surface registers none of them at all.
+  The default travel-mcp surface registers none of them at all.
 - Transport and hotel operations stop at search/comparison; page rendering is in memory.
 - For events — "what to do", concerts, theatre, cinema — use the read-only
   events tools: `afisha_catalog()` with city and dates (cards carry `url` and
@@ -66,4 +66,4 @@ resources.
 - Executable tool schemas and validators take precedence over prose examples.
 - If the host hides MCP resources and prompts (typical for ChatGPT), call
   `list_instructions()`, `read_instruction(slug)` and `get_travel_prompt()`
-  before searching. The Markdown is the same as `travel-nova://instructions/*`.
+  before searching. The Markdown is the same as `travel-mcp://instructions/*`.

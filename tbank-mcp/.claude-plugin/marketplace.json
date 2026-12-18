@@ -5,12 +5,12 @@
     "url": "https://github.com/icyberdeveloper"
   },
   "metadata": {
-    "description": "Travel Nova MCP: travel-only поиск и страницы поездок без платежей и бронирования.",
+    "description": "Travel MCP: travel-only поиск и страницы поездок без платежей и бронирования.",
     "version": "0.3.0"
   },
   "plugins": [
     {
-      "name": "travel-nova",
+      "name": "travel-mcp",
       "source": "./",
       "description": "Travel-only MCP + 3 индексируемых travel skills",
       "version": "0.3.0",

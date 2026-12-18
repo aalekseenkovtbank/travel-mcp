@@ -194,7 +194,7 @@ def inline_report_images(
     session = requests.Session()
     session.headers.update({
         "Accept": "image/webp,image/png,image/jpeg,image/gif;q=0.8,*/*;q=0.1",
-        "User-Agent": "Travel-Nova-Report/1.0",
+        "User-Agent": "Travel-MCP-Report/1.0",
     })
     try:
         groups = (

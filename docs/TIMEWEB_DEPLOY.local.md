@@ -1,4 +1,4 @@
-# Travel Nova MCP: локальный runbook деплоя в Timeweb Cloud
+# Travel MCP: локальный runbook деплоя в Timeweb Cloud
 
 Этот файл содержит привязку к конкретному облачному приложению и общий порядок
 его публикации из любого checkout репозитория.
@@ -9,7 +9,6 @@
 - Ветка деплоя: `codex/timeweb-mcp`.
 - Timeweb Cloud project ID: `2904963`.
 - Timeweb App Platform app ID: `250685`.
-- Имя приложения: `Travel Nova MCP`.
 - Настройки сборки: `https://timeweb.cloud/my/apps/250685/settings`.
 - Статус и логи: `https://timeweb.cloud/my/apps/250685/deploy`.
 - Директория проекта в Timeweb: `/tbank-mcp`.

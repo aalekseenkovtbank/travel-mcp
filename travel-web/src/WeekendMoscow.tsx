@@ -109,9 +109,9 @@ export function WeekendMoscow() {
   return (
     <main className="weekend-page">
       <header className="weekend-nav">
-        <Link className="weekend-brand" to="/" aria-label="Travel Nova, на главную">
-          <span>TN</span>
-          <strong>travel nova</strong>
+        <Link className="weekend-brand" to="/" aria-label="Travel MCP, на главную">
+          <span>T</span>
+          <strong>travel mcp</strong>
         </Link>
         <div className="weekend-nav-meta">
           <span>Москва</span>

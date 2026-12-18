@@ -49,7 +49,7 @@ cards. See [docs/MCP_DISTRIBUTION.md](docs/MCP_DISTRIBUTION.md).
 
 ```bash
 /plugin marketplace add icyberdeveloper/tbank-mcp
-/plugin install travel-nova@tbank-mcp
+/plugin install travel-mcp@tbank-mcp
 /reload-plugins
 ```
 
@@ -153,7 +153,7 @@ and a section here used to claim otherwise.
 
 ## Tools
 
-### Машиночитаемые ответы для Travel Nova
+### Машиночитаемые ответы для Travel MCP
 
 Read-only инструменты профиля и путешествий принимают необязательный
 `response_format="json"`: `list_accounts`, `list_operations`,

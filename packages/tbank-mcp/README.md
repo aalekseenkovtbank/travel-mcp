@@ -32,9 +32,8 @@ npx -y @travel-growth-inspiration/mcp render-trip trip.json -o trip.html
 
 Вместе с сервером поставляются агентские инструкции. Короткая входная точка
 приходит в MCP `initialize.instructions` и ведёт в resource
-`travel-nova://instructions/index`; остальные правила, travel-документы и skills
-доступны через `resources/list` и `resources/read`. Для их чтения checkout Travel
-Nova не нужен.
+`travel-mcp://instructions/index`; остальные правила, travel-документы и skills
+доступны через `resources/list` и `resources/read`. Ресурсы доступны и в установленном пакете.
 
 Поддерживаются macOS/Linux и Python 3.11+. Один сервер публикует полный набор
 инструментов: счета и операции, переводы и платежи, лояльность, grocery checkout,
@@ -46,7 +45,7 @@ Nova не нужен.
 Для grocery checkout нужен Chromium. Установить его можно отдельной командой
 `install-browser`; обычный запуск сервера браузер автоматически не скачивает.
 
-`render-page` создаёт `hotel-page/v1` и `trip-page/v2` в общем UI Travel Nova;
+`render-page` создаёт `hotel-page/v1` и `trip-page/v2` в общем UI Travel MCP;
 `render-trip` сохранён для совместимого `trip-page/v1`. Оба режима не требуют
 checkout репозитория, React или Vite. Шаблон, фирменные стили и Leaflet входят в
 Python wheel; удалёнными остаются фотографии и тайлы OSM.
