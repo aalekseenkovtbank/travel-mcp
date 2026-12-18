@@ -96,7 +96,7 @@ export class TbankMcpClient {
         args: [],
         stderr: "pipe",
       });
-      const client = new Client({ name: "travel-nova-api", version: "0.1.0" });
+      const client = new Client({ name: "travel-api", version: "0.1.0" });
       try {
         await client.connect(transport);
       } catch (error) {
@@ -120,7 +120,7 @@ export class TbankMcpClient {
     timeoutMs = this.#timeoutMs,
   ): Promise<string> {
     if (!SAFE_TOOLS.has(name)) {
-      throw new Error(`MCP tool is not in the Travel Nova read-only allowlist: ${name}`);
+      throw new Error(`MCP tool is not in the Travel MCP read-only allowlist: ${name}`);
     }
     const release = await this.#acquire(name);
     try {

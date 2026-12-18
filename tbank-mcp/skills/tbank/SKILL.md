@@ -1,12 +1,12 @@
 ---
 name: tbank
 description: |
-  Travel-only router for the standalone Travel Nova MCP. Use for T-Bank travel,
+  Travel-only router for the standalone Travel MCP. Use for T-Bank travel,
   flights, trains, hotels, weather, comparisons and generated trip pages.
   Banking, money, cards, venue search and booking/payment actions are unavailable.
 ---
 
-# Travel Nova MCP — router
+# Travel MCP — router
 
 This checkout is configured to use only the standalone `travel-mcp` surface.
 It searches and compares travel inventory and returns ready HTML page markup
@@ -23,7 +23,7 @@ for anything.
 | Trains, weather or generic travel components | `tbank-travel-search` |
 
 Do not load both narrow skills unless the request genuinely combines their
-scenarios. Follow the selected skill and the published Travel Nova instruction
+scenarios. Follow the selected skill and the published Travel MCP instruction
 resources.
 
 ## Surface boundaries
@@ -42,4 +42,4 @@ resources.
 - Executable tool schemas and validators take precedence over prose examples.
 - If the host hides MCP resources and prompts (typical for ChatGPT), call
   `list_instructions()`, `read_instruction(slug)` and `get_travel_prompt()`
-  before searching. The Markdown is the same as `travel-nova://instructions/*`.
+  before searching. The Markdown is the same as `travel-mcp://instructions/*`.

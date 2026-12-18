@@ -40,7 +40,7 @@ def _response_format(value: str) -> str:
     """Validate the opt-in machine-readable response format.
 
     Existing callers keep receiving the exact human-readable response because
-    ``text`` remains the default.  Travel Nova opts into ``json`` explicitly.
+    ``text`` remains the default.  Travel MCP opts into ``json`` explicitly.
     """
     value = str(value or "text").strip().lower()
     if value not in ("text", "json"):

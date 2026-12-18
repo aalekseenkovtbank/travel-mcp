@@ -8,18 +8,36 @@ without access to the original checkout.
 from __future__ import annotations
 
 import os
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 
 
-INSTRUCTION_INDEX_URI = "travel-nova://instructions/index"
-INSTRUCTION_URI_PREFIX = "travel-nova://instructions/"
+from mcp.server.fastmcp import FastMCP
+from mcp.server.lowlevel.helper_types import ReadResourceContents
+from pydantic import AnyUrl
+
+
+INSTRUCTION_URI_PREFIX = "travel-mcp://instructions/"
+INSTRUCTION_INDEX_URI = f"{INSTRUCTION_URI_PREFIX}index"
+_LEGACY_INSTRUCTION_URI_PREFIX = "travel-nova://instructions/"
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _CHECKOUT_ROOT = _PROJECT_ROOT.parent
 _PACKAGED_DOCS_ROOT = Path(
     os.environ.get("TBANK_INSTRUCTION_ROOT", str(_PROJECT_ROOT / "docs"))
 ).resolve()
+
+
+class InstructionFastMCP(FastMCP):
+    """Keep cached instruction links readable after a server rename."""
+
+    async def read_resource(self, uri: AnyUrl | str) -> Iterable[ReadResourceContents]:
+        resource_uri = str(uri)
+        if resource_uri.startswith(_LEGACY_INSTRUCTION_URI_PREFIX):
+            slug = resource_uri.removeprefix(_LEGACY_INSTRUCTION_URI_PREFIX)
+            resource_uri = f"{INSTRUCTION_URI_PREFIX}{slug}"
+        return await super().read_resource(resource_uri)
 
 
 @dataclass(frozen=True)
@@ -94,7 +112,7 @@ _DOCUMENTS = (
     _root_document(
         "agents",
         "AGENTS.md",
-        "Travel Nova: корневая инструкция",
+        "Travel MCP: корневая инструкция",
         "Общие правила репозитория и обязательная маршрутизация.",
     ),
     _root_document(
@@ -120,7 +138,7 @@ _DOCUMENTS = (
     _mcp_document(
         "travel-output-modes",
         "TRAVEL_OUTPUT_MODES.md",
-        "Режимы результата Travel Nova",
+        "Режимы результата Travel MCP",
         "HTML по умолчанию, chat-режим и общий отельный блок с отзывами.",
     ),
     _mcp_document(
@@ -172,7 +190,7 @@ def instruction_index() -> str:
     """Build the short MCP-native entrypoint with resource URIs."""
     documents = instruction_documents()
     lines = [
-        "# Travel Nova: входная точка инструкций",
+        "# Travel MCP: входная точка инструкций",
         "",
         "Эти документы поставляются вместе с MCP и не зависят "
         "от текущей рабочей папки.",

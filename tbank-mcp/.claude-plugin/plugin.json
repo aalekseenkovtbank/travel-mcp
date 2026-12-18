@@ -1,6 +1,6 @@
 {
-  "name": "travel-nova",
-  "displayName": "Travel Nova MCP",
+  "name": "travel-mcp",
+  "displayName": "Travel MCP",
   "version": "0.3.0",
   "description": "Travel-only MCP: отели, авиа, ЖД, Афиша, погода, места и страницы поездок — без платежей и бронирования.",
   "author": {

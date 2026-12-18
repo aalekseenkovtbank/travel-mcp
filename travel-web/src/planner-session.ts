@@ -1,6 +1,7 @@
 import type { TripIntentContext, TripProposal, TripRunSnapshot } from "@travel-growth-inspiration/contracts";
 
-export const PLANNER_SESSION_KEY = "travel-nova.planner-session.v1";
+export const PLANNER_SESSION_KEY = "travel-mcp.planner-session.v1";
+const LEGACY_PLANNER_SESSION_KEY = "travel-nova.planner-session.v1";
 
 export type PlannerFormState = {
   origin: string;
@@ -39,7 +40,8 @@ export type PlannerSession = {
 
 export function readPlannerSession(): PlannerSession | undefined {
   try {
-    const raw = window.sessionStorage.getItem(PLANNER_SESSION_KEY);
+    const raw = window.sessionStorage.getItem(PLANNER_SESSION_KEY)
+      ?? window.sessionStorage.getItem(LEGACY_PLANNER_SESSION_KEY);
     if (!raw) return undefined;
     const value = JSON.parse(raw) as Omit<Partial<PlannerSession>, "version"> & { version?: number };
     if (

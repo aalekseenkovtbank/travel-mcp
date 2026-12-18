@@ -1,4 +1,4 @@
-# Travel Nova eval runner
+# Travel MCP eval runner
 
 `eval_live.py` — детерминированный (без LLM-судей) раннер проверок контракта MCP.
 Ничего не бронирует и не оплачивает: только read-only поиск/валидация/рендер и
@@ -34,7 +34,7 @@ URL можно не передавать, если задан `TRAVEL_MCP_URL`. 
 - JSON Schema: есть `travelers`, нет устаревшего `transportAdults`.
 
 Live:
-- `initialize` отвечает `travel-nova`; в `tools/list` есть все ключевые тулы (46), нет `flight_history`;
+- `initialize` отвечает `travel-mcp`; в `tools/list` есть все ключевые тулы (46), нет `flight_history`;
 - `validate_travel_page`: минимальный документ ok; битый — читаемые ошибки с путями и «частые причины»;
 - `render_travel_page` толерантный: частичный документ → HTML + `advice`;
 - инструкция `trip-generation` чистая (без orders()/audience_profile()/python/путей);

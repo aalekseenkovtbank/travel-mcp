@@ -1,4 +1,4 @@
-# Travel Nova MCP: поверхности и дистрибуция
+# Travel MCP: поверхности и дистрибуция
 
 В репозитории остаются две поверхности:
 
@@ -74,7 +74,7 @@ MCP-клиент указывает `http://127.0.0.1:8765/mcp`. Удалённ�
 ## Инструкции MCP
 
 При инициализации travel-only сервер возвращает короткое `instructions` и ресурс
-`travel-nova://instructions/index`. Через `resources/list`/`resources/read` или
+`travel-mcp://instructions/index`. Через `resources/list`/`resources/read` или
 fallback-инструменты `list_instructions()`, `read_instruction(slug)` и
 `get_travel_prompt()` доступны только travel-документы.
 

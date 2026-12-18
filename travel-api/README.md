@@ -1,4 +1,4 @@
-# Travel Nova API
+# Travel API
 
 Express API для компиляции персональных путешествий. Сервис объединяет
 read-only методы `tbank-mcp`, OpenStreetMap, Open-Meteo и внутренний LLM Proxy, проверяет
@@ -9,7 +9,7 @@ read-only методы `tbank-mcp`, OpenStreetMap, Open-Meteo и внутрен�
 ```bash
 cp travel-api/.env.example travel-api/.env
 npm install
-npm run dev -w travel-nova-api
+npm run dev -w travel-api
 ```
 
 Опционально добавьте `TWOGIS_API_KEY` из

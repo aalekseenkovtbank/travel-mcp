@@ -182,7 +182,7 @@ export class TwoGisNearbyClient implements NearbyPlacesProvider {
     const response = await fetch(url, {
       headers: {
         accept: "application/json",
-        "user-agent": "TravelNova/0.1 local-alpha",
+        "user-agent": "TravelMCP/0.1 local-alpha",
       },
       signal: AbortSignal.timeout(this.#timeoutMs),
     });

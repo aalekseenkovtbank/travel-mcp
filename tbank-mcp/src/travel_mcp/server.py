@@ -23,7 +23,7 @@ _DEFAULT_HTTP_PORT = 8765
 
 
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Travel Nova MCP (stdio or Streamable HTTP)")
+    parser = argparse.ArgumentParser(description="Travel MCP (stdio or Streamable HTTP)")
     transport = parser.add_mutually_exclusive_group()
     transport.add_argument(
         "--stdio",

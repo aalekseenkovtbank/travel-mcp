@@ -12,7 +12,7 @@ server.listen(env.PORT, env.HOST, () => {
   console.log(
     JSON.stringify({
       level: "info",
-      message: "Travel Nova API started",
+      message: "Travel API started",
       url: `http://${env.HOST}:${env.PORT}`,
       environment: env.NODE_ENV,
     }),

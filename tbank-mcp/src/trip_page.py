@@ -688,7 +688,7 @@ PAGE_DISPLAY_HINT = (
 
 
 class RenderPageResult(ContractModel):
-    """In-memory Travel Nova page for MCP hosts (no disk paths)."""
+    """In-memory Travel MCP page for MCP hosts (no disk paths)."""
 
     html: str
     document_json: str
@@ -711,7 +711,7 @@ class RenderTripPageResult(ContractModel):
 
 
 class RenderTravelPageResult(RenderTripPageResult):
-    """CLI-only result of writing a current Travel Nova page contract."""
+    """CLI-only result of writing a current Travel MCP page contract."""
 
 
 _ASSET_ROOT = Path(__file__).with_name("assets")
@@ -1259,7 +1259,7 @@ def _site_header(nav_items: list[tuple[str, str]], destination: str,
                     for anchor, label in nav_items)
     return (
         '<header class="site-header"><a class="brand" href="#top">'
-        '<span class="logo-mark">TN</span><strong>travel nova</strong></a>'
+        '<span class="logo-mark">T</span><strong>travel mcp</strong></a>'
         f'<nav class="site-nav" aria-label="{_e(aria_label)}">{links}</nav>'
         f'<div class="header-meta"><span>{_e(destination)}</span>'
         f'<span>{_e(date_label)}</span></div></header>'
@@ -1281,7 +1281,7 @@ def _fine_print(document) -> str:
 
 
 def _page_footer() -> str:
-    return ('<footer><b>travel nova</b><span>Страница не является подтверждением '
+    return ('<footer><b>travel mcp</b><span>Страница не является подтверждением '
             'бронирования или оплаты.</span></footer>')
 
 
@@ -1694,7 +1694,7 @@ def _compact_trip_page(document: TripPageDocumentV2) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{_e(trip.title)}</title><style>{_COMPACT_CSS}</style></head>
 <body><div class="wrap">
-<header class="top"><p class="kicker">Персональный план поездки · travel nova</p>
+<header class="top"><p class="kicker">Персональный план поездки · travel mcp</p>
 <h1>{_e(trip.title)}</h1>
 <p class="lede">{_e(trip.subtitle)}</p>
 <div class="meta">
@@ -1710,7 +1710,7 @@ def _compact_trip_page(document: TripPageDocumentV2) -> str:
 {'<section><h2>Рестораны и бары · OpenStreetMap</h2>' + "".join(venue_rows) + '</section>' if venue_rows else ''}
 <div class="fine"><b>Важно знать</b><ul>{warnings or '<li>Цены и доступность могут измениться до оформления.</li>'}</ul>
 <b>Источники</b><ul>{sources}</ul>
-Страница собрана Travel Nova. Переход по ссылкам T-Bank открывает оформление у банка — MCP ничего не бронирует и не оплачивает.
+Страница собрана Travel MCP. Переход по ссылкам T-Bank открывает оформление у банка — MCP ничего не бронирует и не оплачивает.
 </div>
 </div></body></html>"""
 
@@ -1737,7 +1737,7 @@ def _compact_hotel_page(document: HotelPageDocumentV1) -> str:
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{_e(search.title)}</title><style>{_COMPACT_CSS}</style></head>
 <body><div class="wrap">
-<header class="top"><p class="kicker">Подборка отелей · travel nova</p>
+<header class="top"><p class="kicker">Подборка отелей · travel mcp</p>
 <h1>{_e(search.title)}</h1>
 <p class="lede">{_e(search.subtitle)}</p>
 <div class="meta">
@@ -1749,7 +1749,7 @@ def _compact_hotel_page(document: HotelPageDocumentV1) -> str:
 {hotels_section}
 <div class="fine"><b>Важно знать</b><ul>{warnings or '<li>Цены и доступность могут измениться до оформления.</li>'}</ul>
 <b>Источники</b><ul>{sources}</ul>
-Подборка собрана Travel Nova. Переход по ссылкам открывает оформление у банка — MCP ничего не бронирует и не оплачивает.
+Подборка собрана Travel MCP. Переход по ссылкам открывает оформление у банка — MCP ничего не бронирует и не оплачивает.
 </div>
 </div></body></html>"""
 

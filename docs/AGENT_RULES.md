@@ -1,6 +1,6 @@
 # Глоссарий и карта инструкций для агентов
 
-Этот документ — единый каталог агентских правил Travel Nova. Он объясняет, какой
+Этот документ — единый каталог агентских правил Travel MCP. Он объясняет, какой
 источник читать для конкретной задачи и где находится каноническая версия каждого
 правила. Корневая точка входа — [`AGENTS.md`](../AGENTS.md).
 
@@ -69,7 +69,7 @@ Travel-router [`tbank`](../tbank-mcp/skills/tbank/SKILL.md) выбирает о�
 | [`tbank-mcp/docs`](../tbank-mcp/docs) | Предметные flows и документация MCP | Читать по маршруту |
 | [`tbank-mcp/skills`](../tbank-mcp/skills) | Только активные travel-инструкции | Выбирать через travel-router |
 | `tbank-mcp/archive/banking-guidance` | Отключённый архив банковских skills (`SKILL.md.disabled`) | Не индексировать и не применять |
-| MCP Resources `travel-nova://instructions/*` | Производная runtime-поставка канонических инструкций вне checkout | Вход через `travel-nova://instructions/index` |
+| MCP Resources `travel-mcp://instructions/*` | Производная runtime-поставка канонических инструкций вне checkout | Вход через `travel-mcp://instructions/index` |
 | [`.cursor/rules`](../.cursor/rules) | Адаптер правил для Cursor | Должен ссылаться на `AGENTS.md` |
 | [`.nessy/skills`](../.nessy/skills) | Локальные автоматически извлечённые skills | Не хранится в Git |
 | [`tbank-mcp/.claude-plugin`](../tbank-mcp/.claude-plugin) | Манифесты публикации MCP и skills | Метаданные, не источник правил |
@@ -101,7 +101,7 @@ travel-only `tbank-mcp/src/travel_mcp/app.py`; действует только �
 
 **MCP instruction resource** — поставляемая сервером производная копия
 канонического документа. Короткое поле `initialize.instructions` ведёт в
-`travel-nova://instructions/index`, а индекс маршрутизирует к отдельным ресурсам;
+`travel-mcp://instructions/index`, а индекс маршрутизирует к отдельным ресурсам;
 клиент сам решает, добавлять ли их в контекст модели.
 
 **Полный T-Bank MCP** — поверхность банковских и travel-операций в
@@ -121,7 +121,7 @@ travel-only `tbank-mcp/src/travel_mcp/app.py`; действует только �
 обзором отзывов и сравнением трёх отелей.
 
 **`hotel-page/v1`** — самостоятельная HTML + JSON подборка до пяти отелей в
-общем UI Travel Nova.
+общем UI Travel MCP.
 
 ## Правила сопровождения документации
 

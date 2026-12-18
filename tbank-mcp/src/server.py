@@ -23,7 +23,7 @@ from decimal import Decimal
 from typing import Literal
 from urllib.parse import urlencode
 
-from mcp.server.fastmcp import Context, FastMCP
+from mcp.server.fastmcp import Context
 from mcp.types import ClientCapabilities, ElicitationCapability, ToolAnnotations
 
 from .tbank_urls import (afisha_event_url as _afisha_event_url,
@@ -35,7 +35,8 @@ from . import client, trace
 from .client import (MobileSession, TbankApiError, SessionExpired,
                      PaymentConfirmationRequired, ms_for_period, vertical)
 from .endpoints import VERTICALS, APP_VERSION
-from .instructions import (InstructionDocument, instruction_documents,
+from .instructions import (INSTRUCTION_INDEX_URI, InstructionDocument,
+                           InstructionFastMCP, instruction_documents,
                            instruction_index, server_instructions)
 from .nearby import search_nearby as _search_nearby
 from .railways import (search_trains as _search_trains,
@@ -88,23 +89,23 @@ FORMER_TRAVEL_TOOL_NAMES = frozenset({
     "render_trip_page", "render_travel_page", "format_trip_reply",
 })
 
-mcp = FastMCP(
+mcp = InstructionFastMCP(
     "tbank",
     instructions=server_instructions(),
 )
 
 
 @mcp.resource(
-    "travel-nova://instructions/index",
-    name="travel_nova_instruction_index",
-    title="Travel Nova: входная точка инструкций",
+    INSTRUCTION_INDEX_URI,
+    name="travel_mcp_instruction_index",
+    title="Travel MCP: входная точка инструкций",
     description=(
         "Короткий порядок чтения и каталог всех инструкций, поставляемых "
         "вместе с этой MCP-поверхностью."
     ),
     mime_type="text/markdown",
 )
-def travel_nova_instruction_index() -> str:
+def travel_mcp_instruction_index() -> str:
     """Return the MCP-native instruction entrypoint."""
     return instruction_index()
 
@@ -123,7 +124,7 @@ def _register_instruction_resources() -> None:
         read_document.__name__ = f"read_instruction_{document.slug.replace('-', '_')}"
         mcp.resource(
             document.uri,
-            name=f"travel_nova_instruction_{document.slug.replace('-', '_')}",
+            name=f"travel_mcp_instruction_{document.slug.replace('-', '_')}",
             title=document.title,
             description=document.description,
             mime_type="text/markdown",
@@ -176,7 +177,7 @@ def personalized_weekend_landing(
 3. Найди ровно три отеля через hotel_autocomplete, hotel_search, hotel_details и актуальные hotel_rates/hotel_latest_offers, всегда явно передавая adults=2 во все hotel-вызовы и сравнения. Не используй compare_flight_hotel_prices в этом шаблоне: у него один общий adults, поэтому он не может одновременно искать билет на одного и отель на двоих. Расположи отели по строго возрастающей полной цене: выгодный, сбалансированный и более комфортный. Уровень звёзд, рейтинг, расположение и условия не должны становиться хуже при росте цены; разница между соседними вариантами должна быть разумной, без резкого скачка класса. Заполни room, meal, cancellation, payment, reviewSummary и detailsUrl фактическими данными; detailsUrl строй только из настоящего hotelId. bookingUrl — отдельный checkout: hotel_checkout_url используй только после явного выбора тарифа и с подтверждённым book_hash; ссылка не создаёт бронь и не списывает деньги.
 4. Для {date_from}–{date_to} получи Афишу и перепроверь расписание. Ранжируй события по scoringWeights и агрегатам eventPreferences из профиля; сохраняй genres, ageRestriction и готовый sourceUrl из afisha_catalog(). Не транслитерируй неизвестные значения самостоятельно. Не бронируй места и не вызывай ticket_pay.
 5. Вызови nearby_search() для ресторанов, баров и прогулочных точек. Используй карточки OpenStreetMap с координатами и sourceUrl; собери 4–8 заведений, минимум два ресторана и один бар. Не выдумывай отсутствующие фотографии, рейтинги, отзывы или часы работы.
-6. Следуй каноническому travel-output flow из MCP resource travel-nova://instructions/travel-output-modes. Для каждого финального отеля загрузи одну сопоставимую страницу hotel_reviews(sort="date", sort_type="desc", page_size=10), собери до трёх реальных фотографий и структурированный reviewDigest.
+6. Следуй каноническому travel-output flow из MCP resource travel-mcp://instructions/travel-output-modes. Для каждого финального отеля загрузи одну сопоставимую страницу hotel_reviews(sort="date", sort_type="desc", page_size=10), собери до трёх реальных фотографий и структурированный reviewDigest.
 7. Составь TripPageDocumentV2: mapPoints должны ссылаться на выбранный отель, события и заведения по ID; renderer автоматически покажет на карте и два альтернативных отеля. Добавь ровно три непротиворечивых плана balanced, culture и food_nightlife. Все остановки должны попадать в даты поездки и ссылаться на существующие ID.
 8. {output_part} Не пытайся собирать React/Vite-проект. В chat-режиме после каждой карточки отеля, билета и события выведи Markdown-ссылку на точный объект T-Bank, а при отсутствии подтверждённого URL — отдельную строку «Ссылка T-Bank недоступна».
 9. Не раскрывай имена, номера счетов, балансы, зарплату или отдельные операции. Не заявляй, что билет или отель забронирован. В бюджете и карточках явно подпиши, что цена транспорта получена для 1 взрослого, а цена отеля — для 2 взрослых. Не умножай цену билета на число гостей карточки. Цены всегда снабжай временем проверки."""
@@ -336,7 +337,7 @@ TOOL_KINDS: dict[str, tuple[str, str]] = {
     "debug_report": ("Как использовали этот MCP", READ),
     "format_trip_reply": ("Готовый Markdown с ссылками T-Bank", READ),
     "render_trip_page": ("HTML-страница поездки", READ),
-    "render_travel_page": ("HTML-страница Travel Nova", READ),
+    "render_travel_page": ("HTML-страница Travel MCP", READ),
 }
 
 
@@ -449,7 +450,7 @@ def format_trip_reply(
             hotels_json=hotels_json, flights_json=flights_json,
             trains_json=trains_json, events_json=events_json, title=title)
     except Exception as exc:
-        return _formatted_error(exc, "text", source="Travel Nova")
+        return _formatted_error(exc, "text", source="Travel MCP")
 
 
 def _threaded_tool(fn):
@@ -839,7 +840,7 @@ def _response_format(value: str) -> str:
     """Validate the opt-in machine-readable response format.
 
     Existing callers keep receiving the exact human-readable response because
-    ``text`` remains the default.  Travel Nova opts into ``json`` explicitly.
+    ``text`` remains the default.  Travel MCP opts into ``json`` explicitly.
     """
     value = str(value or "text").strip().lower()
     if value not in ("text", "json"):
@@ -1494,7 +1495,7 @@ def _safe_age_band(birth_date) -> tuple[str, bool | None]:
     """Collapse a birth date to the minimum useful audience signal.
 
     The exact date and sex stay inside the MCP process and never enter the
-    Travel Nova profile or its database.
+    Travel MCP profile or its database.
     """
     text = str(birth_date or "").strip()
     match = re.search(r"(\d{4})-(\d{2})-(\d{2})", text)

@@ -1,4 +1,4 @@
-"""CLI for rendering and inspecting Travel Nova page contracts."""
+"""CLI for rendering and inspecting Travel MCP page contracts."""
 from __future__ import annotations
 
 import argparse
@@ -24,7 +24,7 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("trip-page-schema", help="print the trip-page/v1 JSON Schema")
     render_page = commands.add_parser(
         "render-page", help="render trip-page/v2 or hotel-page/v1 JSON")
-    render_page.add_argument("document", help="path to a Travel Nova page JSON")
+    render_page.add_argument("document", help="path to a Travel MCP page JSON")
     render_page.add_argument("-o", "--output", help="output .html path")
     render_page.add_argument(
         "--overwrite", action="store_true", help="replace an existing HTML/JSON pair")
