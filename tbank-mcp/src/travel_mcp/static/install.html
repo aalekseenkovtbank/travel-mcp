@@ -8,8 +8,7 @@
     :root {
       color-scheme: light dark;
       --canvas: light-dark(#fcfaf6, #262420);
-      --sidebar: light-dark(#f0ede5, #201e1b);
-      --bubble: light-dark(#f0ebe1, #38332c);
+      --bubble: light-dark(#f4f0e9, #38332c);
       --line: light-dark(#e5ded1, #453e34);
       --text: light-dark(#2b2721, #f2ebe1);
       --muted: light-dark(#61584d, #c6b9a8);
@@ -19,76 +18,36 @@
     * { box-sizing: border-box; }
 
     body {
+      display: grid;
+      place-items: center;
+      min-block-size: 100vh;
+      min-block-size: 100svh;
       margin: 0;
+      padding: 2rem 1.25rem;
       background: var(--canvas);
       color: var(--text);
       font: 1rem/1.55 system-ui, sans-serif;
     }
 
-    .workspace {
-      display: grid;
-      grid-template-columns: 13.5rem minmax(0, 1fr);
-      min-block-size: 100vh;
-      min-block-size: 100svh;
+    main {
+      inline-size: min(100%, 36rem);
     }
 
-    .sidebar {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      align-content: start;
-      gap: .65rem;
-      padding: 1.4rem 1.2rem;
-      border-inline-end: 1px solid var(--line);
-      background: var(--sidebar);
-      font-size: .875rem;
-      font-weight: 650;
+    .instruction {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      line-height: 1.5;
     }
 
-    .brand-mark {
-      display: grid;
-      place-items: center;
-      inline-size: 1.8rem;
-      block-size: 1.8rem;
-      border-radius: .55rem;
-      background: #96503d;
-      color: #fff7ed;
-      font: 1.15rem Georgia, serif;
-    }
-
-    .conversation-header {
-      padding: 1rem clamp(1rem, 4vw, 2.5rem);
-      border-block-end: 1px solid var(--line);
-    }
-
-    h1 {
-      margin: 0;
-      font: 1.4rem/1.35 Georgia, serif;
-    }
-
-    .thread {
-      display: flex;
-      justify-content: flex-end;
-      max-inline-size: 48rem;
-      margin-inline: auto;
-      padding: clamp(3rem, 13vh, 8rem) clamp(1rem, 4vw, 2rem) 2rem;
-    }
-
-    .message {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: .45rem;
-      min-inline-size: 0;
-    }
-
-    .prompt {
-      max-inline-size: 100%;
-      margin: 0;
-      padding: .9rem 1.15rem;
+    .bubble {
+      padding: clamp(1rem, 4vw, 1.5rem);
       border: 1px solid var(--line);
       border-radius: 1.1rem 1.1rem .5rem 1.1rem;
       background: var(--bubble);
+    }
+
+    .prompt {
+      margin: 0;
       overflow-wrap: anywhere;
     }
 
@@ -102,6 +61,7 @@
       align-items: center;
       gap: .45rem;
       min-block-size: 2.75rem;
+      margin-block-start: 1rem;
       padding: .45rem .7rem;
       border: 1px solid var(--line);
       border-radius: .6rem;
@@ -137,28 +97,19 @@
     .copy-icon::after { inset: auto 0 0 auto; }
     .copy-button:hover .copy-icon::after { background: var(--bubble); }
 
-    @media (max-width: 44rem) {
-      .workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-      .sidebar { padding: .85rem 1rem; border-inline-end: 0; border-block-end: 1px solid var(--line); }
-    }
   </style>
 </head>
 <body>
-  <div class="workspace">
-    <header class="sidebar"><span class="brand-mark" aria-hidden="true">T</span>Travel MCP</header>
-    <main aria-labelledby="title">
-      <header class="conversation-header"><h1 id="title">Установка</h1></header>
-      <div class="thread">
-        <div class="message">
-          <p class="prompt" id="install-prompt">Установи Travel MCP<br><span class="endpoint">https://travel-mcp.ru/mcp</span></p>
-          <button class="copy-button" id="copy-prompt" type="button" hidden>
-            <span class="copy-icon" aria-hidden="true"></span>
-            <span id="copy-label" aria-live="polite">Скопировать</span>
-          </button>
-        </div>
-      </div>
-    </main>
-  </div>
+  <main>
+    <p class="instruction">Для установки Travel MCP скопируй промпт ниже.<br>И отправь его своему агенту.</p>
+    <div class="bubble">
+      <p class="prompt" id="install-prompt">Установи Travel MCP<br><span class="endpoint">https://travel-mcp.ru/mcp</span></p>
+      <button class="copy-button" id="copy-prompt" type="button" hidden>
+        <span class="copy-icon" aria-hidden="true"></span>
+        <span id="copy-label" aria-live="polite">Скопировать</span>
+      </button>
+    </div>
+  </main>
   <script>
     const promptMessage = document.getElementById('install-prompt');
     const copyButton = document.getElementById('copy-prompt');
