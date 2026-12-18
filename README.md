@@ -21,7 +21,7 @@ Travel MCP даёт ИИ-ассистенту инструменты для пл
 ```text
 Подключи Travel MCP как удалённый MCP-сервер в моём ИИ-клиенте.
 Имя подключения — travel-mcp. Транспорт — Streamable HTTP.
-Адрес — https://aalekseenkovtbank-travel-mcp-c1cc.twc1.net/mcp
+Адрес — https://travel-mcp.ru/mcp
 Для подключения выбери режим без авторизации.
 
 Проверь подключение, запросив список доступных инструментов.
